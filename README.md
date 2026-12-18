@@ -4,6 +4,21 @@ A Persian slide deck for software engineering interviews. It walks through what 
 
 To view the slides locally, open `index.html` in your browser.
 
+## Presenter controls
+
+Open `index.html#5` for DNS or `index.html#6` for packet routing. Animations loop within each slide. With reduced motion enabled, press P to start playback.
+
+| Key | Action |
+| --- | --- |
+| Left / Down / Space | Next slide |
+| Right / Up | Previous slide |
+| P / R | Pause or resume / replay |
+| [ / ] | Pause at the previous / next animation step |
+| N / F | Speaker notes / fullscreen |
+| Home / End | First / last slide |
+
+The [Remotion source and build instructions](motion/README.md) are in `motion/`.
+
 ## Videos
 
 Video links will be added here after publication.

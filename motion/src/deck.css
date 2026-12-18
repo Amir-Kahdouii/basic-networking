@@ -1,0 +1,114 @@
+:root {
+  --stage-bg: #040408;
+  --slide-bg: #07070c;
+}
+body,
+button {
+  font-family: Vazir, sans-serif;
+  color: #fff;
+}
+.deck-stage {
+  user-select: none;
+}
+#screen {
+  pointer-events: none;
+  direction: ltr;
+}
+nav {
+  position: absolute;
+  left: 80px;
+  bottom: 19px;
+  display: flex;
+  gap: 8px;
+  direction: ltr;
+}
+nav button {
+  padding: 10px;
+  width: 53px;
+  height: 55px;
+  color: #bdb5d7;
+  border: 0;
+  background: transparent;
+  border-radius: 12px;
+  cursor: pointer;
+}
+nav button:is(:hover, :focus-visible) {
+  background: #372954;
+  color: white;
+}
+nav svg {
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#play.paused .pause,
+#play:not(.paused) .start {
+  display: none;
+}
+dialog {
+  width: min(820px, 85vw);
+  box-sizing: border-box;
+  max-height: 86vh;
+  border: 1px solid #655782;
+  background: #171324;
+  border-radius: 22px;
+  color: white;
+  line-height: 1.95;
+  font-size: clamp(16px, 2vw, 23px);
+  padding: 20px 32px;
+}
+dialog::backdrop {
+  background: #030309d6;
+}
+dialog h2 {
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+dialog small {
+  color: #71e5d0;
+}
+dialog button {
+  border: 0;
+  border-radius: 12px;
+  background: #7041df;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 10px 24px;
+}
+#print {
+  display: none;
+}
+@media print {
+  @page {
+    size: 1920px 1080px;
+    margin: 0;
+  }
+  .deck-viewport,
+  dialog {
+    display: none;
+  }
+  #print {
+    display: block;
+    direction: ltr;
+    print-color-adjust: exact;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+@media print {
+  * {
+    transition: none !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+  .network-slide canvas {
+    mask: none;
+  }
+}
